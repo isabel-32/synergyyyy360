@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SINERGY360</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(
+135deg,
+#09090f,
+#161622,
+#2b124c
+);
+
+color:white;
+min-height:100vh;
+padding:25px;
+
+}
+
+/* HERO */
+
+.hero{
+
+text-align:center;
+margin-bottom:30px;
+
+}
+
+.logo{
+
+font-size:4rem;
+font-weight:700;
+color:#d8b4fe;
+
+}
+
+.sub{
+
+margin-top:10px;
+font-size:1.1rem;
+opacity:.8;
+
+}
+
+/* CARDS */
+
+.card{
+
+background:
+rgba(255,255,255,.06);
+
+border:
+1px solid rgba(255,255,255,.1);
+
+backdrop-filter:
+blur(15px);
+
+padding:25px;
+
+border-radius:30px;
+
+margin-bottom:20px;
+
+box-shadow:
+0 10px 30px rgba(0,0,0,.3);
+
+}
+
+/* INPUTS */
+
+input,
+select{
+
+width:100%;
+
+padding:16px;
+
+margin:12px 0;
+
+border:none;
+
+border-radius:18px;
+
+background:#222236;
+
+color:white;
+
+font-size:1rem;
+
+outline:none;
+
+}
+
+/* BUTTONS */
+
+button{
+
+width:100%;
+
+padding:16px;
+
+margin-top:12px;
+
+border:none;
+
+border-radius:18px;
+
+background:
+linear-gradient(
+90deg,
+#9333ea,
+#7e22ce
+);
+
+color:white;
+
+font-size:1rem;
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.02);
+
+opacity:.95;
+
+}
+
+/* QUESTIONS */
+
+.questionCard{
+
+background:
+rgba(255,255,255,.05);
+
+padding:25px;
+
+border-radius:25px;
+
+margin-bottom:20px;
+
+transition:.3s;
+
+border:
+1px solid rgba(255,255,255,.08);
+
+}
+
+.questionCard:hover{
+
+transform:translateY(-4px);
+
+border:
+1px solid rgba(192,132,252,.4);
+
+}
+
+.questionTop{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+
+}
+
+.questionTitle{
+
+font-size:1.05rem;
+font-weight:500;
+
+}
+
+.score{
+
+font-size:2.5rem;
+font-weight:700;
+color:#c084fc;
+
+}
+
+.level{
+
+margin-top:10px;
+text-align:center;
+font-size:.95rem;
+opacity:.9;
+
+}
+
+input[type=range]{
+
+width:100%;
+accent-color:#9333ea;
+
+}
+
+/* RESULT */
+
+.resultado{
+
+text-align:center;
+
+}
+
+.resultadoNumero{
+
+font-size:5rem;
+font-weight:700;
+color:#c084fc;
+
+}
+
+.estado{
+
+font-size:1.2rem;
+margin-top:10px;
+
+}
+
+/* FODA */
+
+.fodaGrid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+
+gap:15px;
+margin-top:20px;
+
+}
+
+.fodaCard{
+
+background:
+rgba(255,255,255,.05);
+
+padding:20px;
+
+border-radius:20px;
+
+}
+
+/* RANKING */
+
+#rankingPublico div,
+#historial div{
+
+background:
+rgba(255,255,255,.05);
+
+padding:18px;
+
+border-radius:18px;
+
+margin:12px 0;
+
+}
+
+/* BADGES */
+
+.badge{
+
+display:inline-block;
+
+padding:8px 14px;
+
+border-radius:999px;
+
+background:
+rgba(147,51,234,.2);
+
+color:#d8b4fe;
+
+margin-bottom:15px;
+
+}
+
+/* HIDDEN */
+
+.hidden{
+display:none;
+}
+
+canvas{
+
+background:white;
+border-radius:20px;
+padding:10px;
+
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- HERO -->
+
+<div class="hero">
+
+<div class="logo">
+SINERGY360
+</div>
+
+<div class="sub">
+Plataforma inteligente de evaluación 360° para equipos tecnológicos
+</div>
+
+</div>
+
+<!-- LOGIN -->
+
+<div id="login" class="card">
+
+<h2>
+🚀 Iniciar experiencia
+</h2>
+
+<input
+id="usuario"
+placeholder="Nombre del evaluador"
+>
+
+<input
+id="grupo"
+placeholder="Nombre del grupo"
+>
+
+<select id="rol">
+
+<option>
+Evaluador
+</option>
+
+<option>
+Administrador
+</option>
+
+</select>
+
+<button onclick="ingresar()">
+Ingresar
+</button>
+
+<button onclick="verRanking()">
+🏆 Ver ranking grupal
+</button>
+
+</div>
+
+<!-- EVALUADOR -->
+
+<div id="alumno" class="hidden">
+
+<div class="card">
+
+<h2 id="bienvenida"></h2>
+
+<div class="badge">
+Evaluación inteligente grupal
+</div>
+
+<input
+id="evaluado"
+placeholder="Nombre del integrante"
+>
+
+<select id="rolEvaluado">
+
+<option value="">
+Seleccionar rol
+</option>
+
+<option>
+👔 Project Manager
+</option>
+
+<option>
+🎨 Diseñador
+</option>
+
+<option>
+💻 Técnico / Desarrollador
+</option>
+
+<option>
+📝 Documentador
+</option>
+
+<option>
+🎤 Presentador
+</option>
+
+</select>
+
+</div>
+
+<div id="preguntas"></div>
+
+<button onclick="guardarEvaluacion()">
+Guardar evaluación
+</button>
+
+<!-- RESULTADO -->
+
+<div class="card resultado">
+
+<h2>
+📊 Resultado Final
+</h2>
+
+<div class="resultadoNumero" id="resultado">
+0%
+</div>
+
+<div class="estado" id="estado">
+Sin evaluación
+</div>
+
+</div>
+
+<!-- FODA -->
+
+<div id="fodaBox" class="card hidden">
+
+<h2>
+📈 Análisis FODA Inteligente
+</h2>
+
+<div id="foda" class="fodaGrid"></div>
+
+</div>
+
+</div>
+
+<!-- RANKING -->
+
+<div id="publico" class="hidden">
+
+<div class="card">
+
+<h2>
+🏆 Ranking grupal
+</h2>
+
+<div id="rankingPublico"></div>
+
+</div>
+
+</div>
+
+<!-- ADMIN -->
+
+<div id="admin" class="hidden">
+
+<div class="card">
+
+<h2>
+🔐 Panel Administrativo
+</h2>
+
+<p>
+📋 Total evaluaciones:
+<b id="total">0</b>
+</p>
+
+<p>
+📊 Promedio general:
+<b id="promedio">0%</b>
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>
+📈 Estadísticas
+</h3>
+
+<canvas id="grafico"></canvas>
+
+</div>
+
+<div class="card">
+
+<h3>
+🕓 Historial
+</h3>
+
+<div id="historial"></div>
+
+</div>
+
+</div>
+
+<script>
+
+/* QUESTIONS */
+
+const preguntas=[
+
+"💬 ¿Cumple con las tareas asignadas?",
+
+"⏰ ¿Respeta los tiempos de entrega?",
+
+"🙌 ¿Participa activamente en el equipo?",
+
+"🧠 ¿Escucha las opiniones de los demás?",
+
+"🤝 ¿Ayuda a sus compañeros?",
+
+"🚀 ¿Propone ideas o soluciones?",
+
+"📢 ¿Mantiene buena comunicación?",
+
+"📋 ¿Respeta acuerdos del grupo?",
+
+"📅 ¿Demuestra organización?",
+
+"🔥 ¿Tiene compromiso con el proyecto?",
+
+"🛠 ¿Resuelve problemas correctamente?",
+
+"📈 ¿Acepta críticas constructivas?",
+
+"🌎 ¿Contribuye al buen clima grupal?",
+
+"👥 ¿Trabaja colaborativamente?",
+
+"⭐ ¿Demuestra responsabilidad?"
+
+];
+
+let cont=
+document.getElementById(
+"preguntas"
+);
+
+preguntas.forEach(
+
+(p,i)=>{
+
+cont.innerHTML +=`
+
+<div class="questionCard">
+
+<div class="questionTop">
+
+<div class="questionTitle">
+${p}
+</div>
+
+<div class="score" id="n${i}">
+5
+</div>
+
+</div>
+
+<input
+type="range"
+min="1"
+max="10"
+value="5"
+
+oninput="
+
+document.getElementById(
+'n${i}'
+).innerHTML=this.value;
+
+let nivel='';
+
+if(this.value<=3){
+
+nivel='🔴 Bajo';
+
+}
+
+else if(this.value<=6){
+
+nivel='🟡 Medio';
+
+}
+
+else if(this.value<=8){
+
+nivel='🟣 Bueno';
+
+}
+
+else{
+
+nivel='🟢 Excelente';
+
+}
+
+document.getElementById(
+'l${i}'
+).innerHTML=nivel;
+
+"
+
+>
+
+<div class="level" id="l${i}">
+🟡 Medio
+</div>
+
+</div>
+
+`;
+
+}
+
+/* LOGIN */
+
+);
+
+function ingresar(){
+
+let rol=
+document.getElementById(
+"rol"
+).value;
+
+let nombre=
+document.getElementById(
+"usuario"
+).value;
+
+login.classList.add(
+"hidden"
+);
+
+if(
+rol==="Administrador"
+){
+
+admin.classList.remove(
+"hidden"
+);
+
+cargarAdmin();
+
+}
+
+else{
+
+alumno.classList.remove(
+"hidden"
+);
+
+bienvenida.innerHTML=
+"Bienvenido/a "+nombre;
+
+}
+
+}
+
+/* SAVE */
+
+function guardarEvaluacion(){
+
+let sliders=
+document.querySelectorAll(
+"input[type=range]"
+);
+
+let suma=0;
+
+sliders.forEach(
+
+s=>{
+
+suma += Number(
+s.value
+);
+
+}
+
+);
+
+let prom=
+Math.round(
+(suma/15)*10
+);
+
+resultado.innerHTML=
+prom+"%";
+
+/* ANALISIS */
+
+let estadoTexto="";
+
+if(prom>=90){
+
+estadoTexto=
+"🚀 Excelente liderazgo y compromiso";
+
+}
+
+else if(prom>=70){
+
+estadoTexto=
+"⭐ Buen desempeño colaborativo";
+
+}
+
+else if(prom>=50){
+
+estadoTexto=
+"⚡ Participación media";
+
+}
+
+else{
+
+estadoTexto=
+"📈 Necesita mejorar organización y comunicación";
+
+}
+
+estado.innerHTML=
+estadoTexto;
+
+/* FODA */
+
+document
+.getElementById(
+"fodaBox"
+)
+.classList
+.remove(
+"hidden"
+);
+
+let fortalezas="";
+let debilidades="";
+let oportunidades="";
+let amenazas="";
+
+if(prom>=85){
+
+fortalezas=
+"✔ Liderazgo<br>✔ Comunicación<br>✔ Responsabilidad";
+
+debilidades=
+"✔ Pocas debilidades detectadas";
+
+oportunidades=
+"✔ Potenciar liderazgo";
+
+amenazas=
+"✔ Sobrecarga de tareas";
+
+}
+
+else if(prom>=60){
+
+fortalezas=
+"✔ Participación<br>✔ Trabajo colaborativo";
+
+debilidades=
+"✔ Organización mejorable";
+
+oportunidades=
+"✔ Mejorar planificación";
+
+amenazas=
+"✔ Retrasos en entregas";
+
+}
+
+else{
+
+fortalezas=
+"✔ Intención de colaborar";
+
+debilidades=
+"✔ Baja comunicación<br>✔ Bajo compromiso";
+
+oportunidades=
+"✔ Capacitación grupal";
+
+amenazas=
+"✔ Problemas internos";
+
+}
+
+document
+.getElementById(
+"foda"
+)
+.innerHTML=
+
+`
+
+<div class="fodaCard">
+
+<h3>
+💪 Fortalezas
+</h3>
+
+<p>
+${fortalezas}
+</p>
+
+</div>
+
+<div class="fodaCard">
+
+<h3>
+⚠ Debilidades
+</h3>
+
+<p>
+${debilidades}
+</p>
+
+</div>
+
+<div class="fodaCard">
+
+<h3>
+🚀 Oportunidades
+</h3>
+
+<p>
+${oportunidades}
+</p>
+
+</div>
+
+<div class="fodaCard">
+
+<h3>
+🔥 Amenazas
+</h3>
+
+<p>
+${amenazas}
+</p>
+
+</div>
+
+`;
+
+/* SAVE DATA */
+
+let bd=
+JSON.parse(
+
+localStorage.getItem(
+"evals"
+)
+
+||"[]"
+
+);
+
+bd.push({
+
+grupo:
+grupo.value,
+
+evaluador:
+usuario.value,
+
+evaluado:
+evaluado.value,
+
+rol:
+document.getElementById(
+"rolEvaluado"
+).value,
+
+promedio:
+prom,
+
+fecha:
+new Date()
+.toLocaleDateString()
+
+});
+
+localStorage.setItem(
+
+"evals",
+
+JSON.stringify(
+bd
+)
+
+);
+
+alert(
+"✅ Evaluación guardada"
+);
+
+}
+
+/* PUBLIC RANKING */
+
+function verRanking(){
+
+login.classList.add(
+"hidden"
+);
+
+publico.classList.remove(
+"hidden"
+);
+
+let bd=
+JSON.parse(
+
+localStorage.getItem(
+"evals"
+)
+
+||"[]"
+
+);
+
+let ranking=
+[...bd]
+
+.sort(
+(a,b)=>
+b.promedio-a.promedio
+);
+
+document
+.getElementById(
+"rankingPublico"
+)
+
+.innerHTML=
+
+ranking.map(
+
+(x,i)=>
+
+`
+
+<div>
+
+🏅 <b>${i+1}° Lugar</b>
+
+<br><br>
+
+👥 Grupo:
+${x.grupo}
+
+<br>
+
+👤 ${x.evaluado}
+
+<br>
+
+💼 ${x.rol}
+
+<br>
+
+📊 ${x.promedio}%
+
+</div>
+
+`
+
+)
+
+.join("");
+
+}
+
+/* ADMIN */
+
+function cargarAdmin(){
+
+let bd=
+JSON.parse(
+
+localStorage.getItem(
+"evals"
+)
+
+||"[]"
+
+);
+
+total.innerHTML=
+bd.length;
+
+let prom=
+
+bd.length ?
+
+(
+
+bd.reduce(
+
+(a,b)=>
+
+a+b.promedio
+
+,0
+
+)
+
+/
+
+bd.length
+
+).toFixed(0)
+
+:
+
+0;
+
+promedio.innerHTML=
+prom+"%";
+
+historial.innerHTML=
+
+bd.map(
+
+x=>
+
+`
+
+<div>
+
+📅 ${x.fecha}
+
+<br>
+
+👥 ${x.grupo}
+
+<br>
+
+👤 ${x.evaluado}
+
+<br>
+
+💼 ${x.rol}
+
+<br>
+
+📊 ${x.promedio}%
+
+</div>
+
+`
+
+)
+
+.join("");
+
+new Chart(
+
+grafico,
+
+{
+
+type:'bar',
+
+data:{
+
+labels:
+bd.map(
+x=>x.evaluado
+),
+
+datasets:[{
+
+label:'Promedio',
+
+data:
+bd.map(
+x=>x.promedio
+)
+
+}]
+
+}
+
+}
+
+);
+
+}
+
+</script>
+
+</body>
+</html>
